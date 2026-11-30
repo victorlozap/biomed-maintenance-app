@@ -132,7 +132,7 @@ export const ProtocolForm = ({ equipment, initialData, onSave, onCancel, saving 
     if (user?.email && !initialData?.tecnico) {
       const eng = findEngineerByEmail(user.email);
       if (eng) {
-        setCorrectiveData(prev => ({ ...prev, tecnico: eng.name }));
+        setCorrectiveData((prev: any) => ({ ...prev, tecnico: eng.name }));
       }
     }
   }, [user, initialData]);
