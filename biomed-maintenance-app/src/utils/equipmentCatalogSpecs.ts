@@ -33,6 +33,8 @@ export interface ModelSpec {
   ciudadProveedor: string;
   telefonoProveedor: string;
   formaAdquisicion: string;
+  fechaCompra?: string;
+  fechaInstalacion?: string;
   garantia: string;
   usoPrevisto: string;
   accesorios: string;
@@ -248,6 +250,43 @@ export const AS12248_CATALOG: Record<string, ModelSpec> = {
     usoPrevisto: 'Dispositivo médico para la reducción de alta presión (hasta 3000 PSI) proveniente de cilindros de oxígeno medicinal y dosificación volumétrica precisa y graduada mediante selector tipo click dial de 0 a 15 LPM para administración terapéutica a pacientes en oxigenoterapia hospitalaria o traslados.',
     accesorios: 'Manómetro integrado con carátula de lectura y protector de goma antichoque, conexión de entrada CGA 540 con tuerca y niple de latón, salida con conector niple estriado tipo espiga para cánula o manguera de oxígeno, empaque de sello de repuesto.',
     condicionesUso: 'Prohibido terminantemente el uso de aceites, grasas lubricantes u otros hidrocarburos en roscas o conexiones por riesgo severo de ignición/explosión espontánea en presencia de oxígeno. Abrir la válvula del cilindro lentamente con el dial en posición OFF. Verificar hermeticidad con detector de fugas compatible o solución jabonosa neutra.'
+  },
+
+  // 7. MONITOR DE SIGNOS VITALES DRAEGER VISTA 120 S (COMODATO)
+  'VISTA120': {
+    equipoOficial: 'SISTEMA DE MONITOREO FISIOLOGICO INVASIVO (MONITOR DE SIGNOS VITALES INVASIVO)',
+    marca: 'DRAEGER',
+    modelo: 'VISTA 120 S',
+    clasificacionBiomedica: 'DIAGNÓSTICO Y MONITOREO FISIOLÓGICO',
+    riesgo: 'IIB',
+    permisoComercializacion: 'PERMISO DE COMERCIALIZACIÓN',
+    registroInvima: 'INVIMA 2011EBC-0007844',
+    fuenteEnergia: 'ELÉCTRICA 100 - 240 VAC / BATERÍA RECARGABLE LI-ION',
+    tecnologiaControlada: 'NO',
+    voltaje: '100 - 240 VAC (50/60 Hz)',
+    corriente: '1.5 A',
+    potencia: '80 VA',
+    frecuenciaElectrica: '50 / 60 Hz',
+    frecuenciaMantenimiento: 'SEMESTRAL',
+    requiereCalibracion: 'SI',
+    calibracionTipo: 'TRAZABLE',
+    variablesMedir: 'PRESIÓN NO INVASIVA (PNI/NIBP en mmHg), SATURACIÓN DE OXÍGENO (SpO2 en %), FRECUENCIA CARDÍACA (lpm), TEMPERATURA (°C), RESPIRACIÓN',
+    codigoManual: 'MS-VISTA120S-ES',
+    planos: 'ELECTRÓNICOS DISPONIBLES',
+    operacion: 'USUARIO ASISTENCIAL / CLÍNICO NEONATAL',
+    idioma: 'ESPAÑOL',
+    servicioManual: 'DISPONIBLE EN SERVICIO BIOMÉDICO',
+    proveedor: 'DRAEGER COLOMBIA S.A.S.',
+    direccionProveedor: 'CARRERA 11A # 98-50 OFICINA 604',
+    ciudadProveedor: 'BOGOTÁ',
+    telefonoProveedor: '5716358881',
+    formaAdquisicion: 'COMODATO',
+    fechaCompra: 'Agosto 2020',
+    fechaInstalacion: '26/02/2026',
+    garantia: 'NO APLICA (COMODATO)',
+    usoPrevisto: 'Dispositivo médico activo diseñado para la monitorización continua y en tiempo real de múltiples parámetros fisiológicos vitales (ECG, SpO2, PNI, frecuencia respiratoria, temperatura) en pacientes neonatales y pediátricos en áreas de cuidado intensivo.',
+    accesorios: 'Cable de paciente ECG 3/5 puntas, Sensor SpO2 neonatal reutilizable, Brazalete PNI neonatal + manguera de acople, Sensor de temperatura cutánea, Cable de poder grado hospitalario con polo a tierra.',
+    condicionesUso: 'Operación exclusiva por personal médico y de enfermería de la unidad neonatal. Cumplimiento estricto del protocolo institucional de limpieza y desinfección de superficies y sensores.'
   }
 };
 
@@ -275,6 +314,8 @@ export const getEnrichedEquipmentSpecs = (equipment: any) => {
     matchedSpec = AS12248_CATALOG['RD900'];
   } else if (rawBrand.includes('GENTEC') || rawModel.includes('284MA') || (rawName.includes('REGULADOR') && rawName.includes('OX'))) {
     matchedSpec = AS12248_CATALOG['GENTEC'];
+  } else if (rawModel.includes('VISTA 120') || rawModel.includes('VISTA120') || (rawBrand.includes('DRAEGER') && rawName.includes('VISTA')) || (rawBrand.includes('DRAGUER') && rawName.includes('VISTA'))) {
+    matchedSpec = AS12248_CATALOG['VISTA120'];
   }
 
   if (matchedSpec) {
@@ -292,8 +333,8 @@ export const getEnrichedEquipmentSpecs = (equipment: any) => {
       RegistroInvima: eq.reg_invima || eq.registro_invima || eq.RegistroInvima || matchedSpec.registroInvima,
       RequiereCalibracion: eq.requiere_calibracion || eq.RequiereCalibracion || matchedSpec.requiereCalibracion,
       FechaCalibracion: eq.fecha_calibracion || eq.FechaCalibracion || '',
-      FechaCompra: eq.fecha_compra || eq.FechaCompra || '25/08/2026',
-      FechaInstalacion: eq.fecha_instalacion || eq.FechaInstalacion || '01/09/2026',
+      FechaCompra: eq.fecha_compra || eq.FechaCompra || matchedSpec.fechaCompra || '25/08/2026',
+      FechaInstalacion: eq.fecha_instalacion || eq.FechaInstalacion || matchedSpec.fechaInstalacion || '01/09/2026',
       FormaAdquisicion: eq.forma_adquisicion || eq.FormaAdquisicion || matchedSpec.formaAdquisicion,
       Proveedor: eq.proveedor || eq.Proveedor || matchedSpec.proveedor,
       Direccion: eq.direccion || eq.Direccion || matchedSpec.direccionProveedor,

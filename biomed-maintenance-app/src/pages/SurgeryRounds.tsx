@@ -114,6 +114,13 @@ export default function SurgeryRounds() {
       } catch (e) { /* ignore */ }
       try {
         const engDetails = getEngineerSignature(user?.email || '');
+        if (engDetails && engDetails.name) {
+          setGlobalData(prev => ({
+            ...prev,
+            responsable: engDetails.name,
+            cargo: engDetails.cargo || 'BIOMÉDICO HUSJ'
+          }));
+        }
         const sigUrl = engDetails.firma || '/imagenes/firma-victor-lopez.png';
         if (sigUrl.startsWith('data:')) {
           setFirmaData(sigUrl);

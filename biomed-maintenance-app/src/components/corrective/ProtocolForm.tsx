@@ -8,7 +8,7 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../contexts/AuthContext';
-import { ENGINEERS } from '../../utils/engineerRegistry';
+import { ENGINEERS, findEngineerByEmail } from '../../utils/engineerRegistry';
 
 interface ProtocolFormProps {
   equipment: any | null;
@@ -37,7 +37,7 @@ export const ProtocolForm = ({ equipment, initialData, onSave, onCancel, saving 
     equipment_id: equipment?.id || null,
     descripcion: '',
     accion: '',
-    tecnico: user?.email?.split('@')[0]?.toUpperCase() || '',
+    tecnico: initialData?.tecnico || findEngineerByEmail(user?.email || '')?.name || user?.email?.split('@')[0]?.toUpperCase() || '',
     estado_equipo: 'OPERATIVO',
     estado_norm: 'CERRADO',
     no_reporte: initialData?.no_reporte || '',
@@ -127,6 +127,15 @@ export const ProtocolForm = ({ equipment, initialData, onSave, onCancel, saving 
       });
     }
   }, [initialData]);
+
+  useEffect(() => {
+    if (user?.email && !initialData?.tecnico) {
+      const eng = findEngineerByEmail(user.email);
+      if (eng) {
+        setCorrectiveData(prev => ({ ...prev, tecnico: eng.name }));
+      }
+    }
+  }, [user, initialData]);
 
   const handleMetadataChange = (section: string, field: string, value: any) => {
     setCorrectiveData((prev: any) => {

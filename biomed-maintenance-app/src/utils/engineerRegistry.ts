@@ -4,6 +4,7 @@ import firmaCamilo from '../assets/firmas/firma-camilo-ramirez.png';
 import firmaCristian from '../assets/firmas/firma-cristian-hurtado.png';
 import firmaAna from '../assets/firmas/firma-ana-varon.png';
 import firmaTatiana from '../assets/firmas/firma-tatiana-salazar.png';
+import firmaMariaJose from '../assets/firmas/firma-maria-jose-toro.png';
 
 export interface Engineer {
   name: string;
@@ -57,6 +58,13 @@ export const ENGINEERS: Engineer[] = [
     email: 'tsalazarnaranjo@gmail.com' 
   },
   { 
+    name: 'MARIA JOSE TORO', 
+    cargo: 'INGENIERA BIOMÉDICA', 
+    pattern: 'maria.toro', 
+    firma: firmaMariaJose, 
+    email: 'maria.torol429@gmail.com' 
+  },
+  { 
     name: 'DAVID OSPINA', 
     cargo: 'INGENIERO BIOMÉDICO', 
     pattern: 'david', 
@@ -67,19 +75,28 @@ export const ENGINEERS: Engineer[] = [
 
 export function findEngineerByEmail(email: string): Engineer | undefined {
   if (!email) return undefined;
+  const cleanEmail = email.toLowerCase().trim();
   
   // Try exact match first
-  let eng = ENGINEERS.find(e => e.email.toLowerCase() === email.toLowerCase());
+  let eng = ENGINEERS.find(e => e.email.toLowerCase() === cleanEmail);
   if (eng) return eng;
   
+  // Try match by pattern directly
+  eng = ENGINEERS.find(e => e.pattern.toLowerCase() === cleanEmail);
+  if (eng) return eng;
+
   // Fallback to pattern matching on the email prefix
-  const prefix = email.split('@')[0].toLowerCase();
-  return ENGINEERS.find(e => prefix.includes(e.pattern.toLowerCase()));
+  const prefix = cleanEmail.split('@')[0];
+  return ENGINEERS.find(e => prefix.includes(e.pattern.toLowerCase()) || e.pattern.toLowerCase().includes(prefix));
 }
 
 export function findEngineerByName(name: string): Engineer | undefined {
   if (!name) return undefined;
-  return ENGINEERS.find(e => e.name === name || e.name.includes(name));
+  const clean = name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+  return ENGINEERS.find(e => {
+    const engClean = e.name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+    return engClean === clean || engClean.includes(clean) || clean.includes(engClean);
+  });
 }
 
 export function getEngineerSignature(emailOrName: string): { firma: string; name: string; cargo: string } {

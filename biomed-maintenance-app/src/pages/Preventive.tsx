@@ -3,7 +3,7 @@ import { Calendar, CheckCircle, FileText, Search, X, Activity, Save, AlertCircle
 import { generateProtocolPDF } from '../utils/pdfGenerator';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
-import { ENGINEERS } from '../utils/engineerRegistry';
+import { ENGINEERS, findEngineerByEmail } from '../utils/engineerRegistry';
 import protocolsData from '../data/protocols.json';
 
 const protocols = protocolsData as Record<string, any>;
@@ -33,7 +33,8 @@ const Preventive = () => {
 
   useEffect(() => {
     if (user?.email) {
-      setSelectedEngineer(user.email);
+      const eng = findEngineerByEmail(user.email);
+      setSelectedEngineer(eng ? (eng.pattern || eng.name) : user.email);
     }
   }, [user]);
 
