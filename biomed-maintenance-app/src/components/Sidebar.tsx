@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 
 import { useAuth } from '../contexts/AuthContext';
+import { findEngineerByEmail } from '../utils/engineerRegistry';
 
 interface SidebarProps {
   onItemClick?: () => void;
@@ -40,15 +41,16 @@ const Sidebar = ({ onItemClick }: SidebarProps) => {
             BiomedMain
           </h1>
           <p className="text-xs text-white/60 font-light tracking-widest uppercase mt-1">Portal HUSJ</p>
-          {user && user.email && (
-            <p className="text-[10px] text-cyan-400/80 font-medium tracking-wider uppercase mt-1.5 flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
-              {user.email.includes('victor') ? 'Ing. Victor Lopez' :
-               user.email.includes('leograjales') ? 'Ing. Leonardo Grajales' :
-               user.email.includes('kmiloramirez') ? 'Ing. Camilo Ramirez' :
-               user.email.includes('cristiand.hurtado') ? 'Ing. Cristian Hurtado' : 'Ing. Biomédico'}
-            </p>
-          )}
+          {user && user.email && (() => {
+            const engineer = findEngineerByEmail(user.email);
+            const displayName = engineer?.name || user.user_metadata?.name || user.email.split('@')[0];
+            return (
+              <p className="text-[10px] text-cyan-400/80 font-medium tracking-wider uppercase mt-1.5 flex items-center gap-1.5" title={user.email}>
+                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse shrink-0"></span>
+                <span className="truncate">Ing. {displayName}</span>
+              </p>
+            );
+          })()}
         </div>
       </div>
 

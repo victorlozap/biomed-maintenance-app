@@ -9,11 +9,12 @@ import Corrective from './pages/Corrective';
 import SurgeryRounds from './pages/SurgeryRounds';
 import MaintenanceKPIs from './pages/MaintenanceKPIs';
 import Metrology from './pages/Metrology';
+import Settings from './pages/Settings';
 import Login from './components/Login';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 
 const AppContent = () => {
-  const { user, loading } = useAuth();
+  const { user, loading, isPasswordRecovery } = useAuth();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   // Memoized callbacks
@@ -43,6 +44,10 @@ const AppContent = () => {
         <div className="w-12 h-12 border-4 border-orange-500/20 border-t-orange-500 rounded-full animate-spin"></div>
       </div>
     );
+  }
+
+  if (isPasswordRecovery) {
+    return <Login forceResetMode={true} />;
   }
 
   if (!user) {
@@ -96,6 +101,7 @@ const AppContent = () => {
           <Route path="/surgery-rounds" element={<SurgeryRounds />} />
           <Route path="/kpis" element={<MaintenanceKPIs />} />
           <Route path="/metrology" element={<Metrology />} />
+          <Route path="/settings" element={<Settings />} />
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>
       </div>
