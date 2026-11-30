@@ -9,6 +9,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { HistoryReportEditor } from '../components/HistoryReportEditor';
 import { formatDate, formatDateForInput } from '../utils/dateUtils';
 import { generateCorrectivePDF } from '../utils/pdfCorrectiveGenerator';
+import { getEnrichedEquipmentSpecs } from '../utils/equipmentCatalogSpecs';
 
 const Inventory = () => {
   const { user } = useAuth();
@@ -687,6 +688,50 @@ const Inventory = () => {
                       </div>
                    </div>
                 </div>
+
+                 {/* Datos de Adquisición y Proveedor */}
+                {selectedEquipment && (() => {
+                  const enrichedSpecs = getEnrichedEquipmentSpecs(selectedEquipment);
+                  if (!enrichedSpecs) return null;
+                  return (
+                    <div className="col-span-1 sm:col-span-2 lg:col-span-4 mt-2">
+                      <div className="bg-gradient-to-r from-amber-500/5 to-orange-500/5 border border-amber-500/20 rounded-3xl p-5 md:p-6 backdrop-blur-xl">
+                        <h4 className="text-amber-400 text-xs tracking-widest uppercase mb-4 pb-2 border-b border-white/5 font-bold flex items-center justify-between">
+                          <span>Adquisición & Proveedor Institucional</span>
+                          <span className="text-[10px] px-3 py-1 bg-amber-500/10 border border-amber-500/20 rounded-full font-bold text-amber-300">
+                            {enrichedSpecs.FormaAdquisicion || 'COMODATO'}
+                          </span>
+                        </h4>
+                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                          <div className="bg-black/30 p-3 rounded-2xl border border-white/5">
+                            <p className="text-white/30 text-[9px] uppercase font-bold tracking-wider mb-1">Proveedor</p>
+                            <p className="text-white font-semibold text-xs md:text-sm truncate" title={enrichedSpecs.Proveedor}>{enrichedSpecs.Proveedor || 'N/A'}</p>
+                          </div>
+                          <div className="bg-black/30 p-3 rounded-2xl border border-white/5">
+                            <p className="text-white/30 text-[9px] uppercase font-bold tracking-wider mb-1">Forma Adquisición</p>
+                            <p className="text-amber-300 font-semibold text-xs md:text-sm">{enrichedSpecs.FormaAdquisicion || 'N/A'}</p>
+                          </div>
+                          <div className="bg-black/30 p-3 rounded-2xl border border-white/5">
+                            <p className="text-white/30 text-[9px] uppercase font-bold tracking-wider mb-1">Fecha Compra</p>
+                            <p className="text-white font-medium text-xs md:text-sm">{enrichedSpecs.FechaCompra || 'N/A'}</p>
+                          </div>
+                          <div className="bg-black/30 p-3 rounded-2xl border border-white/5">
+                            <p className="text-white/30 text-[9px] uppercase font-bold tracking-wider mb-1">Instalación</p>
+                            <p className="text-emerald-400 font-medium text-xs md:text-sm">{enrichedSpecs.FechaInstalacion || 'N/A'}</p>
+                          </div>
+                          <div className="bg-black/30 p-3 rounded-2xl border border-white/5">
+                            <p className="text-white/30 text-[9px] uppercase font-bold tracking-wider mb-1">Dirección / Ciudad</p>
+                            <p className="text-white font-medium text-xs md:text-sm truncate" title={`${enrichedSpecs.Direccion} - ${enrichedSpecs.Ciudad}`}>{enrichedSpecs.Direccion ? `${enrichedSpecs.Direccion}, ${enrichedSpecs.Ciudad}` : 'N/A'}</p>
+                          </div>
+                          <div className="bg-black/30 p-3 rounded-2xl border border-white/5">
+                            <p className="text-white/30 text-[9px] uppercase font-bold tracking-wider mb-1">Teléfono</p>
+                            <p className="text-white font-mono text-xs md:text-sm">{enrichedSpecs.Telefono || 'N/A'}</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })()}
 
                 {/* HISTORIAL DE MANTENIMIENTO - FULL WIDTH SECTION */}
                 <div className="col-span-1 sm:col-span-2 lg:col-span-4 mt-4">

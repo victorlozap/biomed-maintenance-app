@@ -276,9 +276,9 @@ export const AS12248_CATALOG: Record<string, ModelSpec> = {
     operacion: 'USUARIO ASISTENCIAL / CLÍNICO NEONATAL',
     idioma: 'ESPAÑOL',
     servicioManual: 'DISPONIBLE EN SERVICIO BIOMÉDICO',
-    proveedor: 'DRAEGER COLOMBIA S.A.S.',
-    direccionProveedor: 'CARRERA 11A # 98-50 OFICINA 604',
-    ciudadProveedor: 'BOGOTÁ',
+    proveedor: 'DRAGUER',
+    direccionProveedor: 'Carrera 11A # 98-50 oficina 604',
+    ciudadProveedor: 'Bogotá',
     telefonoProveedor: '5716358881',
     formaAdquisicion: 'COMODATO',
     fechaCompra: 'Agosto 2020',
@@ -314,7 +314,12 @@ export const getEnrichedEquipmentSpecs = (equipment: any) => {
     matchedSpec = AS12248_CATALOG['RD900'];
   } else if (rawBrand.includes('GENTEC') || rawModel.includes('284MA') || (rawName.includes('REGULADOR') && rawName.includes('OX'))) {
     matchedSpec = AS12248_CATALOG['GENTEC'];
-  } else if (rawModel.includes('VISTA 120') || rawModel.includes('VISTA120') || (rawBrand.includes('DRAEGER') && rawName.includes('VISTA')) || (rawBrand.includes('DRAGUER') && rawName.includes('VISTA'))) {
+  } else if (
+    ['570822', '570824', '570825', '570826', '570827', '570828'].includes(String(eq.id_unico || eq.Id_Unico || eq.activoFijo)) ||
+    rawModel.includes('VISTA 120') || rawModel.includes('VISTA120') || 
+    (rawBrand.includes('DRAEGER') && rawName.includes('VISTA')) || 
+    (rawBrand.includes('DRAGUER') && rawName.includes('VISTA'))
+  ) {
     matchedSpec = AS12248_CATALOG['VISTA120'];
   }
 
